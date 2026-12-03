@@ -13,6 +13,6 @@ vibecodeagycli : | Smart Cloud Application | Vibe Coding, Antigravity CLI, Event
 
 ..ci/cd in progress..
 
-![videcodeagycli000.png](./media/videcodeagycli000.png)
+![videcobeagycli000.png](./media/videcobeagycli000.png)
 
-![videcodeagycli000b.png](./media/videcodeagycli000b.png)
+![videcobeagycli000b.png](./media/videcobeagycli000b.png)
