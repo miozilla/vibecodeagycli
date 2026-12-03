@@ -10,3 +10,7 @@ vibecodeagycli : | Smart Cloud Application | Vibe Coding, Antigravity CLI, Event
 
 
 ## Build an Event Talk App Smart Cloud Application with Vibe Coding, Antigravity CLI & MCP
+
+![videcodeagycli000.png](./media/videcodeagycli000.png)
+
+![videcodeagycli000b.png](./media/videcodeagycli000b.png)
