@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mior's Cloud & AI TechSummit 2026 | Technical Talks & Schedule</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --card-hover: #273548;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-light: rgba(99, 102, 241, 0.15);
+      --badge-bg: #312e81;
+      --badge-text: #c7d2fe;
+      --break-bg: #182234;
+      --break-border: #475569;
+      --lunch-bg: #2d2415;
+      --lunch-border: #f59e0b;
+      --lunch-text: #fbbf24;
+      --tag-bg: #334155;
+      --tag-hover: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .badge-event {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-light);
+      color: #a5b4fc;
+      border: 1px solid #6366f1;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .event-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+    }
+
+    .event-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .category-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .pill-btn {
+      background: var(--tag-bg);
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--tag-hover);
+      color: #ffffff;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: #818cf8;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    }
+
+    .schedule-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+    }
+
+    .reset-link {
+      color: #a5b4fc;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .schedule-item:hover {
+      transform: translateY(-2px);
+      border-color: #475569;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .schedule-item.hidden {
+      display: none !important;
+    }
+
+    .time-col {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border-right: 1px solid var(--card-border);
+    }
+
+    .time-start {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .time-end {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .duration-tag {
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      background: #334155;
+      color: #94a3b8;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .content-col {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .talk-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .speakers-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #38bdf8;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .speakers-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .talk-desc {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 0.85rem;
+    }
+
+    .category-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .category-chip {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .category-chip:hover {
+      background: #3730a3;
+      color: #e0e7ff;
+    }
+
+    /* Transition & Lunch styling */
+    .schedule-item.transition-break {
+      grid-template-columns: 140px 1fr;
+      background: var(--break-bg);
+      border: 1px dashed var(--break-border);
+    }
+
+    .schedule-item.transition-break .time-col {
+      background: transparent;
+      border-right: 1px dashed var(--break-border);
+    }
+
+    .schedule-item.transition-break .content-col {
+      padding: 0.9rem 1.5rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .schedule-item.lunch-break {
+      grid-template-columns: 140px 1fr;
+      background: var(--lunch-bg);
+      border: 1px solid var(--lunch-border);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+    }
+
+    .schedule-item.lunch-break .time-col {
+      background: rgba(45, 36, 21, 0.8);
+      border-right: 1px solid var(--lunch-border);
+    }
+
+    .schedule-item.lunch-break .talk-title {
+      color: var(--lunch-text);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+    }
+
+    .no-results h3 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    @media (max-width: 640px) {
+      .schedule-item {
+        grid-template-columns: 1fr;
+      }
+      .time-col {
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.75rem 1.25rem;
+      }
+      .schedule-item.transition-break .time-col {
+        border-right: none;
+        border-bottom: 1px dashed var(--break-border);
+      }
+      .duration-tag {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-event">Single Track Event</div>
+    <h1>Mior's Cloud & AI TechSummit 2026</h1>
+    <p class="subtitle">Join industry leaders for an intensive single-track day covering distributed systems, agentic AI, streaming data, and security.</p>
+    <div class="event-meta">
+      <span>📅 December 3, 2026</span>
+      <span>⏰ 10:00 AM – 5:40 PM</span>
+      <span>📍 Main Stage (Track 1)</span>
+      <span>🎤 6 Technical Talks</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Controls: Search & Category Filter -->
+    <div class="controls-panel">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="text" 
+          id="categorySearch" 
+          class="search-input" 
+          placeholder="Search talks by category keywords (e.g. AI, Cloud, DevOps, Security)..."
+          aria-label="Search talks by category"
+        />
+      </div>
+
+      <div class="category-filters">
+        <span class="filter-label">Filter by Category:</span>
+        <button class="pill-btn active" data-category="ALL">All Topics</button>
+        <button class="pill-btn" data-category="Cloud">Cloud</button>
+        <button class="pill-btn" data-category="AI">AI</button>
+        <button class="pill-btn" data-category="DevOps">DevOps</button>
+        <button class="pill-btn" data-category="Security">Security</button>
+        <button class="pill-btn" data-category="Data">Data</button>
+        <button class="pill-btn" data-category="Microservices">Microservices</button>
+        <button class="pill-btn" data-category="Platform">Platform</button>
+      </div>
+    </div>
+
+    <!-- Active Filter Status -->
+    <div class="schedule-status">
+      <span id="resultsCount">Showing all 6 talks</span>
+      <button id="resetFiltersBtn" class="reset-link" style="display: none;">Reset search</button>
+    </div>
+
+    <!-- Timeline of Sessions -->
+    <div class="timeline" id="timeline">
+
+      <!-- Talk 1 -->
+      <article class="schedule-item talk-item" data-categories="Cloud, Microservices, DevOps">
+        <div class="time-col">
+          <div class="time-start">10:00 AM</div>
+          <div class="time-end">11:00 AM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Architecting Resilient Cloud Systems</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Dr. Evelyn Reed, Marcus Vance</span>
+          </div>
+          <p class="talk-desc">An in-depth look at resilience patterns in large-scale distributed architectures, fault isolation boundaries, automated failover, and multi-region deployment strategies.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="Cloud">Cloud</span>
+            <span class="category-chip" data-category="Microservices">Microservices</span>
+            <span class="category-chip" data-category="DevOps">DevOps</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transition 1 -->
+      <div class="schedule-item transition-break break-item">
+        <div class="time-col">
+          <div class="time-start">11:00 AM</div>
+          <div class="time-end">11:10 AM</div>
+          <span class="duration-tag">10 mins</span>
+        </div>
+        <div class="content-col">
+          <span>☕ Transition Break — Room transition & refreshments</span>
+        </div>
+      </div>
+
+      <!-- Talk 2 -->
+      <article class="schedule-item talk-item" data-categories="AI, Machine Learning, Platform">
+        <div class="time-col">
+          <div class="time-start">11:10 AM</div>
+          <div class="time-end">12:10 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Autonomous AI Agents and Tool Orchestration</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Dr. Sarah Chen</span>
+          </div>
+          <p class="talk-desc">Exploring how LLM agent frameworks utilize structured tool use, Model Context Protocol (MCP), and proactive reasoning loops to solve multi-step operational challenges.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="AI">AI</span>
+            <span class="category-chip" data-category="Machine Learning">Machine Learning</span>
+            <span class="category-chip" data-category="Platform">Platform</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transition 2 -->
+      <div class="schedule-item transition-break break-item">
+        <div class="time-col">
+          <div class="time-start">12:10 PM</div>
+          <div class="time-end">12:20 PM</div>
+          <span class="duration-tag">10 mins</span>
+        </div>
+        <div class="content-col">
+          <span>☕ Transition Break — Room transition & audio setup</span>
+        </div>
+      </div>
+
+      <!-- Talk 3 -->
+      <article class="schedule-item talk-item" data-categories="Security, Cloud, Identity">
+        <div class="time-col">
+          <div class="time-start">12:20 PM</div>
+          <div class="time-end">01:20 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Zero-Trust Infrastructure & Identity in Cloud Workloads</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Alex Thorne, Priya Patel</span>
+          </div>
+          <p class="talk-desc">Securing modern enterprise cloud estates using SPIFFE/SPIRE workload identities, cryptographically authenticated service meshes, and continuous posture evaluation.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="Security">Security</span>
+            <span class="category-chip" data-category="Cloud">Cloud</span>
+            <span class="category-chip" data-category="Identity">Identity</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lunch Break -->
+      <div class="schedule-item lunch-break break-item">
+        <div class="time-col">
+          <div class="time-start">01:20 PM</div>
+          <div class="time-end">02:20 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">🍽️ Lunch & Networking Break</h2>
+          <p class="talk-desc" style="color: #fde68a; margin-bottom: 0;">Catered lunch served in the Grand Ballroom. Meet the speakers, sponsors, and fellow engineers.</p>
+        </div>
+      </div>
+
+      <!-- Talk 4 -->
+      <article class="schedule-item talk-item" data-categories="Data, Streaming, Cloud">
+        <div class="time-col">
+          <div class="time-start">02:20 PM</div>
+          <div class="time-end">03:20 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Unified Real-Time Streaming and Lakehouse Analytics</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>David Kim</span>
+          </div>
+          <p class="talk-desc">Building resilient real-time streaming architectures at scale using Apache Kafka and Apache Iceberg to deliver sub-second data ingestion for unified analytics.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="Data">Data</span>
+            <span class="category-chip" data-category="Streaming">Streaming</span>
+            <span class="category-chip" data-category="Cloud">Cloud</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transition 3 -->
+      <div class="schedule-item transition-break break-item">
+        <div class="time-col">
+          <div class="time-start">03:20 PM</div>
+          <div class="time-end">03:30 PM</div>
+          <span class="duration-tag">10 mins</span>
+        </div>
+        <div class="content-col">
+          <span>☕ Transition Break — Room transition & coffee refill</span>
+        </div>
+      </div>
+
+      <!-- Talk 5 -->
+      <article class="schedule-item talk-item" data-categories="DevOps, Platform, Cloud">
+        <div class="time-col">
+          <div class="time-start">03:30 PM</div>
+          <div class="time-end">04:30 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Platform Engineering: Golden Paths & Developer Portals</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Rachel Morgan, Liam O'Connor</span>
+          </div>
+          <p class="talk-desc">Reducing cognitive load for product teams by deploying standardized Internal Developer Platforms (IDPs), declarative infrastructure, and automated compliance pipelines.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="DevOps">DevOps</span>
+            <span class="category-chip" data-category="Platform">Platform</span>
+            <span class="category-chip" data-category="Cloud">Cloud</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transition 4 -->
+      <div class="schedule-item transition-break break-item">
+        <div class="time-col">
+          <div class="time-start">04:30 PM</div>
+          <div class="time-end">04:40 PM</div>
+          <span class="duration-tag">10 mins</span>
+        </div>
+        <div class="content-col">
+          <span>☕ Transition Break — Final stretch transition</span>
+        </div>
+      </div>
+
+      <!-- Talk 6 -->
+      <article class="schedule-item talk-item" data-categories="Microservices, Performance, Cloud">
+        <div class="time-col">
+          <div class="time-start">04:40 PM</div>
+          <div class="time-end">05:40 PM</div>
+          <span class="duration-tag">60 mins</span>
+        </div>
+        <div class="content-col">
+          <h2 class="talk-title">Ultra-Low Latency API Design with gRPC and Protocol Buffers</h2>
+          <div class="speakers-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Kenji Sato</span>
+          </div>
+          <p class="talk-desc">Deep-dive into high-efficiency inter-service communication: HTTP/2 multiplexing, compact binary serialization, load balancing algorithms, and tail-latency minimization.</p>
+          <div class="category-tags">
+            <span class="category-chip" data-category="Microservices">Microservices</span>
+            <span class="category-chip" data-category="Performance">Performance</span>
+            <span class="category-chip" data-category="Cloud">Cloud</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- No Results Message -->
+      <div id="noResults" class="no-results" style="display: none;">
+        <h3>No matching talks found</h3>
+        <p>No talks matched your category search. Try searching for a different keyword or click "Reset search".</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>TechSummit 2026 &copy; All rights reserved. Single track schedule runs from 10:00 AM to 5:40 PM.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('categorySearch');
+      const filterPills = document.querySelectorAll('.pill-btn');
+      const talkItems = document.querySelectorAll('.talk-item');
+      const breakItems = document.querySelectorAll('.break-item');
+      const resultsCount = document.getElementById('resultsCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const noResults = document.getElementById('noResults');
+      const categoryChips = document.querySelectorAll('.category-chip');
+
+      let currentCategory = 'ALL';
+      let searchKeyword = '';
+
+      function filterSchedule() {
+        let visibleCount = 0;
+        const query = searchKeyword.trim().toLowerCase();
+
+        talkItems.forEach(item => {
+          const categories = item.getAttribute('data-categories').toLowerCase();
+          const categoryList = categories.split(',').map(c => c.trim());
+
+          let matchesCategory = false;
+          if (currentCategory === 'ALL') {
+            matchesCategory = true;
+          } else {
+            matchesCategory = categoryList.includes(currentCategory.toLowerCase());
+          }
+
+          let matchesSearch = true;
+          if (query) {
+            matchesSearch = categoryList.some(c => c.includes(query)) || categories.includes(query);
+          }
+
+          if (matchesCategory && matchesSearch) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        // Hide break/transition items if filtering is active so user focuses on matching talks
+        const isFiltering = currentCategory !== 'ALL' || query !== '';
+        breakItems.forEach(item => {
+          if (isFiltering) {
+            item.classList.add('hidden');
+          } else {
+            item.classList.remove('hidden');
+          }
+        });
+
+        // Update results counter & reset button
+        if (isFiltering) {
+          resultsCount.textContent = `Showing ${visibleCount} of ${talkItems.length} talks`;
+          resetBtn.style.display = 'inline-block';
+        } else {
+          resultsCount.textContent = `Showing all ${talkItems.length} talks`;
+          resetBtn.style.display = 'none';
+        }
+
+        // Show/hide empty state
+        if (visibleCount === 0) {
+          noResults.style.display = 'block';
+        } else {
+          noResults.style.display = 'none';
+        }
+      }
+
+      // Input listener for live category search
+      searchInput.addEventListener('input', (e) => {
+        searchKeyword = e.target.value;
+        filterSchedule();
+      });
+
+      // Filter pill click listener
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentCategory = pill.getAttribute('data-category');
+          filterSchedule();
+        });
+      });
+
+      // Clickable category chips on talks
+      categoryChips.forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const cat = chip.getAttribute('data-category');
+          currentCategory = cat;
+
+          // Update active pill
+          filterPills.forEach(p => {
+            if (p.getAttribute('data-category').toLowerCase() === cat.toLowerCase()) {
+              p.classList.add('active');
+            } else {
+              p.classList.remove('active');
+            }
+          });
+
+          filterSchedule();
+        });
+      });
+
+      // Reset button
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchKeyword = '';
+        currentCategory = 'ALL';
+        filterPills.forEach(p => {
+          if (p.getAttribute('data-category') === 'ALL') {
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+        filterSchedule();
+      });
+    });
+  </script>
+</body>
+</html>
