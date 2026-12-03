@@ -1,0 +1,23 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "compute-default-credentials"
+    }
+  },
+  "mcpServers": {
+    "notebooks": {
+      "command": "node",
+      "args": [
+        "/google/devshell/editor/code-oss-for-cloud-shell/extensions/googlecloudtools.datacloud/mcp_servers/cli/mcp_proxy_bundle.js",
+        "notebooks-codeossforcloudshell"
+      ]
+    },
+    "data-agent-kit": {
+      "command": "node",
+      "args": [
+        "/google/devshell/editor/code-oss-for-cloud-shell/extensions/googlecloudtools.datacloud/mcp_servers/cli/mcp_proxy_bundle.js",
+        "dataAgentKit-codeossforcloudshell"
+      ]
+    }
+  }
+}

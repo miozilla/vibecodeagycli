@@ -1,0 +1,21 @@
+{
+  "plugins": {
+    "dak": {
+      "enabled": true
+    },
+    "google-cloud-developer": {
+      "enabled": true
+    },
+    "googlecloudtools.datacloud_telemetry": {
+      "enabled": true
+    },
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "userSettings": {
+    "permissionGrantsV2Migrated": true,
+    "remoteControlHostname": "cs-259783101454-default-cosmic-sky",
+    "sandboxEnabledAtV2Migration": true
+  }
+}
